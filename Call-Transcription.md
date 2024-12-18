@@ -81,7 +81,7 @@ Save your changes using `Ctrl + S`
 
 Repeat the above process for the files; speech-service.parameters.json and storage-account.parameters.json. Ensure that you save the files when you have made any changes. If you have changed the Resource Group name for any service, you need to ensure that this is also reflected in the deploy-to-azure.yml file in the appropriate places.
 
-## Commit and push your changes to GitHub
+### Commit and push your changes to GitHub
 
 When you have made the changes to the parameters.json files, you are ready to commit your changes, push them to your cloned GitHub repository and deploy the services to Azure. 
 
@@ -90,7 +90,10 @@ When you have made the changes to the parameters.json files, you are ready to co
 3) You will be shown a window with green text, and the cursor awaiting your input. You must type here some wording as to what the Commit is for. This could be, for example, "Initial deployment". Once you have entered your wording, click the tick icon in the top right hand side of the window. 
 4) If you see a pop-up asking "Do you want to save the changes you made to COMMIT_EDITMSG?", click Save.
 5) In the Source Control panel on the left-hand side, you will now see a button called 'Sync Changes'. Click this button to commit your changes to GitHub. When you click this button, the deployment of the Azure resources will begin immediately via GitHub Actions. 
-6) In your cloned GitHub repository in your browser, click 'Actions' from the toolbar. You will see that a GitHub Action workflow has been started. You can click
+6) In your cloned GitHub repository in your browser, click 'Actions' from the toolbar. You will see that a GitHub Action workflow has been started. You can click the workflow run itself to watch the deployment process. The initial deployment may take a few minutes to complete.
+7) When all steps in the workflow have compeleted, your Azure resources of Azure AI Speech, Azure AI Language and Blob Storage Account have been successfully provisioned in your Azure Resource Group. 
+
+To validate the deployment, navigate to the Resource Group in Azure Portal. You should see the three resources.
 
 
 
