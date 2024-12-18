@@ -18,4 +18,8 @@
 8) Add a Condition as below, using the Name value from the "Create blob (V2)" action. Ensure that this is set to 'OR'.
 ![image](https://github.com/user-attachments/assets/9cb5c7df-3a69-428e-9cd8-a5cccdb0ea15)
 
+9) In the 'No' path, add a Terminate action which ends as Succeeded. 
+10) In the 'Yes' path, use the "Create SAS URI by path (V2)" action as below. The Blob path should be set to the 'Path' from the "Create blob (V2) action".   
+![image](https://github.com/user-attachments/assets/1f2aea43-988d-4fb0-8b23-bbd9fa441b35)
+
 
