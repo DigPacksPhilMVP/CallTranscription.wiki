@@ -8,4 +8,12 @@
 ![image](https://github.com/user-attachments/assets/5396c1b7-9bd5-4c95-b4a6-a82524770489)
 5) Use the "Create blob (V2)" action as below. The Blob name should be the 'File name with extension' from the trigger, and Blob content should be 'File content' from the SharePoint "Get file content using path" action.  
 ![image](https://github.com/user-attachments/assets/29f38ce5-27f4-436f-9db4-cdf95bf8749d)
+6) Initialise a new string variable with the name of 'locale' and set its value to 'en-us', as below.  
+![image](https://github.com/user-attachments/assets/da3af94e-19d5-495b-b06d-69485f59a334)  
+7) Initialise a new string variable with the name of 'containerName' and set its value to the expression of  
+`split(outputs('Create_blob_(V2)')?['body/Path'], '/')[1]`  
+
+![image](https://github.com/user-attachments/assets/b19b07d2-3114-4139-85d9-66d0548f1aa2)
+
+
 
