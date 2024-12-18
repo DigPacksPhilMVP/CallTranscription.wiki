@@ -15,5 +15,7 @@
 
 ![image](https://github.com/user-attachments/assets/b19b07d2-3114-4139-85d9-66d0548f1aa2)
 
+8) Add a Condition as below, using the Name value from the "Create blob (V2)" action. Ensure that this is set to 'OR'.
+![image](https://github.com/user-attachments/assets/9cb5c7df-3a69-428e-9cd8-a5cccdb0ea15)
 
 
