@@ -130,3 +130,18 @@ The Managed Identities of the Speech and Language services now have the Storage 
 
 
 ***
+**This completes the infrastructure deployment for the required services.**
+
+## Keys and names to copy
+
+Access keys will be required to access the Azure resources from Power Automate. 
+
+1) In Azure Portal, navigate to the Speech Service. Copy it's name (e.g. ss-1812240914). In the Resource Management blade, click 'Keys and Endpoint'.
+2) Copy one of the keys and paste it, along with the name, into Notepad temporarily.
+3) Navigate to the Language Service. Copy it's endpoint (e.g. https://ls-1812240914.cognitiveservices.azure.com/). In the Resource Management blade, click 'Keys and Endpoint', copy one of the keys and paste it, along with the endpoint, into Notepad temporarily.
+
+
+***
+
+
+We shall now complete the Power Automate flow to complete the solution.
