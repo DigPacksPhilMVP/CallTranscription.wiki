@@ -151,4 +151,4 @@ Access keys will be required to access the Azure resources from Power Automate.
 ***
 
 
-We shall now complete the Power Automate flow to complete the solution.
+We shall now [create the Power Automate flow](https://github.com/DigPacksPhilMVP/CallTranscription/wiki/Call-Transcription-%E2%80%90-Power-Automate-flow) to complete the solution.
