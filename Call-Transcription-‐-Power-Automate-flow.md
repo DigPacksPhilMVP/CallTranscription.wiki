@@ -30,3 +30,22 @@
 
 13) Outside of the Do Until action, but still within the 'Yes' branch, add a "Get transcription list files" action and set the Id to the expression of `substring(outputs('Create_transcription')?['body/self'], add(lastIndexOf(outputs('Create_transcription')?['body/self'], '/'), 1))` as below  
 ![image](https://github.com/user-attachments/assets/39ca12f5-a37e-428b-8498-dbc3d1ff3d1d)
+
+14) Create an 'Apply to each' action, using the 'values' dynamic content from the "Get transcription list files" action. 
+
+15) Add a 'Switch' action, using the 'kind' from the 'Apply to each' action output.
+
+16) For the first case, this should be equals "TranscriptionReport" and as the below. Use the HTTP action to issue a GET request using the 'contentUrl' dynamic content from the 'Apply to each' action output. Use the 'Create block blob (V2)' action to save the transcription report. The 'Specify folder path to upload' should be `concat(variables('containerName'),'/log')` and the 'Specify name of the blob to create' should be `concat(outputs('Create_blob_(V2)')?['body/Name'], '.txt')`. The 'Blob content' should be the body of the preceding HTTP request. This action saves the transcript as a text file.
+
+![image](https://github.com/user-attachments/assets/f02c5fd6-a784-46d5-a974-820a9bdf3ea3)
+
+17) For the second case, this should be equals "Transcription". Use a Condition to ensure that `outputs('Get_transcriptions')?['body/status']` is equal to 'Succeeded'. In the 'yes' branch, use the same actions as per step 16, but add on a Parse JSON with this schema from the HTTP request. Add an 'Apply to each' loop using `body('Parse_JSON_-_result')?['combinedRecognizedPhrases']`. Within this loop, use the 'Create block blob (V2)' action. The 'Specify folder path to upload' should be ` concat(variables('containerName'),'/trans')` and the 'Specify name of the blob to create' should be `concat(outputs('Create_blob_(V2)')?['body/Name'], '.txt')`. The 'Blob content' should be the 'display' dynamic content of this 'Apply to each' action.  
+
+![image](https://github.com/user-attachments/assets/bb9a3236-878f-4e26-a928-f10c45926b9f)  
+![image](https://github.com/user-attachments/assets/c8c65b93-5e9c-4192-a03d-4faf292d97b6)  
+
+18) Outside of the 'Apply to each' referenced in step 14, add a 'Delete transcription' action and use the following expression `substring(outputs('Create_transcription')?['body/self'], add(lastIndexOf(outputs('Create_transcription')?['body/self'], '/'), 1))`. This action deletes the transcription from the Azure AI service, after it has been created on the storage account. 
+
+![image](https://github.com/user-attachments/assets/e0302d7a-1ebe-42e2-99a8-6b7cde857336)
+
+
