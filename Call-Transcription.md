@@ -28,6 +28,10 @@ This folder contains six files which contain the configuration elements for the 
 **README.md**  
 This is the file you are currently reading, which details the solution. 
 
+
+***
+
+
 ### GitHub repo actions (pre-requisites)
 Always clone this repository for each deployment, and update your cloned version for each customer deployment. **Do not deploy from this master repo**.
 
@@ -46,8 +50,47 @@ You can then undertake the below process which creates a Service Principal. This
 
 Your GitHub repository set up is now complete to move forwards.
 
-### Deploying the infrastructure for first-use
+
+***
+
+
+## Deploying the infrastructure for first-use
+
+The deployment of the infrastructure is straightforward, but detailed information is provided here for users who may not be familiar with IaC or Visual Studio Code. 
+
+1) On your local machine, create a new folder wherever you like and call it "CallTranscription".
+2) Open Visual Studio Code. If you do not have it installed, you can download it from [here.](https://code.visualstudio.com/) 
+3) From the initial welcome screen, click 'Clone Git Repository'. This is to clone the GitHub repository to your local machine. You will be asked to sign into GitHub so follow the on-screen process to do this.
+4) Click 'Clone from GitHub' and select your cloned GitHub repository for this solution. **Do not select this master repository**.
+5) Locate the folder you created in step 1 on your local machine, and click 'Select as Repository Destination'.
+6) When asked if you would like to open the repository, click Open. 
+
+You should now see the folder structure containing the .yml and .json files.
 
 ### Configuring the infrastructure
+
+Firstly, we need to amend the destination in the parameters.json files.
+
+1) Open language-service.parameters.json.
+2) On line 6, change the value to "ls-" followed by today's date as ddMMyyhhMM (e.g. ls-1812241042). This will be the Name of the Language Service resource.
+3) On line 9, the default region for all services is UK South. It is not recommended that you change the region, but information on how to do this is given here.
+4) On line 15, the default value for the Resource Group name is 'rg-calltranscription'. It is not recommended that you change the Resource Group name, but information on how to do this is given here. 
+5) On line 18, change the Subscription ID in this string to the Subscription ID for where the resources will be deployed.
+
+Save your changes using `Ctrl + S`  
+
+Repeat the above process for the files; speech-service.parameters.json and storage-account.parameters.json. Ensure that you save the files when you have made any changes. If you have changed the Resource Group name for any service, you need to ensure that this is also reflected in the deploy-to-azure.yml file in the appropriate places.
+
+## Commit and push your changes to GitHub
+
+When you have made the changes to the parameters.json files, you are ready to commit your changes, push them to your cloned GitHub repository and deploy the services to Azure. 
+
+1) In Visual Studio Code, select the 'Source Control' pane.
+2) Click 'Commit'.
+3) You will be shown a window with green text, and the cursor awaiting your input. You must type here some wording as to what the Commit is for. This could be, for example, "Initial deployment". Once you have entered your wording, click the tick icon in the top right hand side of the window. 
+4) If you see a pop-up asking "Do you want to save the changes you made to COMMIT_EDITMSG?", click Save.
+5) In the Source Control panel on the left-hand side, you will now see a button called 'Sync Changes'. Click this button to commit your changes to GitHub. When you click this button, the deployment of the Azure resources will begin immediately via GitHub Actions. 
+6) In your cloned GitHub repository in your browser, click 'Actions' from the toolbar. You will see that a GitHub Action workflow has been started. You can click
+
 
 
