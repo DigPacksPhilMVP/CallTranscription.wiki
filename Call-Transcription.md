@@ -127,6 +127,10 @@ You now have the Storage Blob Data Owner role.
 
 The Managed Identities of the Speech and Language services now have the Storage Blob Data Contributor role. 
 
+
+***
+
+
 ## Create a container in the Storage Account
 
 1) In the Blob Storage Account, click the 'Data Storage' blade and click 'Containers'.
