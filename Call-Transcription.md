@@ -31,13 +31,13 @@ This is the file you are currently reading, which details the solution.
 ### GitHub repo actions (pre-requisites)
 Always clone this repository for each deployment, and update your cloned version for each customer deployment. **Do not deploy from this master repo**.
 
-To deploy this solution for the first time, you must first have access to the Azure tenant and subscription to where the resources are to be deployed. The minimum required role at the Subscription level is Contributor. 
+To deploy this solution for the first time, you must first have access to the Azure tenant and subscription to where the resources are to be deployed. You must be an Owner of the Subscription to be able to create the Service Principal.
 
 You can then undertake the below process which creates a Service Principal. This Service Principal is then used in the YAML to access Azure and provision the relevant resources. 
 
 1) Navigate to Azure Portal in your browser. Obtain the Subscription ID to where your resources will be deployed. 
 2) Open Azure CLI ('Cloud Shell') and, if asked, select PowerShell as your runtime. You do not require a storage account so this can be ignored. Wait until your cloud shell instance has been provisioned on the lower part of the screen and is awaiting your input. 
-3) Copy and paste the below, updating the placeholder with your Subscription ID, and hit Enter.  
+3) Copy and paste the below, updating the placeholder with your Subscription ID, and hit Enter. This command creates the required Service Principal with the Contributor role at the Subscription level.  
 `az ad sp create-for-rbac --name "github-actions-sp" --role Contributor --scopes /subscriptions/{your Subscription ID} --sdk-auth`
 4) After this has been executed, you will have a JSON object returned in the terminal. Copy this entire object.
 5) In your cloned GitHub repository, click Settings > Secrets and Variables > Actions > edit 'AZURE_CREDENTIALS'.
