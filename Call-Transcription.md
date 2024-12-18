@@ -11,6 +11,10 @@ This wiki lays out the solution architecture and design patterns utilised to ach
 
 The deployment of the Azure services above is undertaken via infrastructure-as-code (IaC) using GitHub Actions, as opposed to manual creation of services within the Azure Portal. 
 
+
+***
+
+
 ### GitHub Repository and Actions
 
 The repository consists of the following folders and files:
