@@ -105,7 +105,7 @@ In order for the resources to communicate with the Blob Storage account using th
 
 #### Give yourself access to initially set up the Storage Account
 
-1) Navigate to the Blob Storage account.
+1) Navigate to the Blob Storage account in Azure Portal.
 2) Click the 'Access Control (IAM)' blade, and select 'Add' > 'Add role assignment' from the toolbar. 
 3) Select the 'Storage Blob Data _Owner_' role and click 'Members'.
 4) Ensure that "User, group, or service principal" is selected, and click '+ Select members'.
@@ -116,7 +116,7 @@ You now have the Storage Blob Data Owner role.
 
 #### Give the Managed Identities access to the Blob Storage Account
 
-1) Navigate to the Blob Storage account.
+1) Navigate to the Blob Storage account in Azure Portal.
 2) Click the 'Access Control (IAM)' blade, and select 'Add' > 'Add role assignment' from the toolbar. 
 3) Select the 'Storage Blob Data _Contributor_' role and click 'Members'.
 4) Ensure that "Managed identity" is selected, and click '+ Select members'.
