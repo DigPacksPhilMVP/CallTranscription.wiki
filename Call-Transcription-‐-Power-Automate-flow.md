@@ -11,7 +11,7 @@
 6) Initialise a new string variable with the name of 'locale' and set its value to 'en-us', as below.  
 ![image](https://github.com/user-attachments/assets/da3af94e-19d5-495b-b06d-69485f59a334)  
 7) Initialise a new string variable with the name of 'containerName' and set its value to the expression of  
-`split(outputs('Create_blob_(V2)')?['body/Path'], '/')[1]`  
+`split(outputs('Create_blob_(V2)')?['body/Path'], '/')[1]`
 
 ![image](https://github.com/user-attachments/assets/b19b07d2-3114-4139-85d9-66d0548f1aa2)
 
