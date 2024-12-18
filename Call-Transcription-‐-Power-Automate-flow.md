@@ -19,7 +19,11 @@
 ![image](https://github.com/user-attachments/assets/9cb5c7df-3a69-428e-9cd8-a5cccdb0ea15)
 
 9) In the 'No' path, add a Terminate action which ends as Succeeded. 
-10) In the 'Yes' path, use the "Create SAS URI by path (V2)" action as below. The Blob path should be set to the 'Path' from the "Create blob (V2) action".   
-![image](https://github.com/user-attachments/assets/1f2aea43-988d-4fb0-8b23-bbd9fa441b35)
+10) In the 'Yes' path, use the "Create SAS URI by path (V2)" action as below. The Blob path should be set to the 'Path' from the "Create blob (V2) action". To follow the principles of least privilege, ensure that the Permissions dropdown is set to 'Read'.   
+![image](https://github.com/user-attachments/assets/1f2aea43-988d-4fb0-8b23-bbd9fa441b35)  
+
+11) Use the "Create transcription" action as below. The displayName should be the Name value from the "Create blob (V2)" action. The "contentsUrls Item - 1" should be the 'Web Url' content from the "Create SAS URI by path (V2)" action.  
+![image](https://github.com/user-attachments/assets/7bde39a3-f2ea-490b-879e-4a1c1c178ca4)
+
 
 
