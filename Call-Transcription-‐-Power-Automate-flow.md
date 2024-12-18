@@ -1,5 +1,7 @@
 # Power Automate flow for call transcription
 
+This wiki shows you how to create the Power Automate flow to transcribe uploaded audio files from SharePoint from scratch. To copy an existing version of this flow to utilise, use [this example](https://make.powerautomate.com/environments/002ca07f-1694-e29c-8a84-cca6966f39a3/flows/7fc10c21-43f4-4f93-a941-739ca1dc5ad9/details?v3=false). 
+
 1) Create new Automated flow. The trigger for this flow must be the SharePoint trigger of "When a file is created (properties only)". 
 2) Select the SharePoint site, Library and Folder where audio files will be uploaded.
 3) Use the SharePoint "Get file content using path" action as below, using the dynamic content of 'Full Path' from the trigger action.  
