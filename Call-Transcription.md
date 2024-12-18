@@ -37,7 +37,7 @@ You can then undertake the below process which creates a Service Principal. This
 
 1) Navigate to Azure Portal in your browser. Obtain the Subscription ID to where your resources will be deployed. 
 2) Open Azure CLI ('Cloud Shell') and, if asked, select PowerShell as your runtime. You do not require a storage account so this can be ignored. Wait until your cloud shell instance has been provisioned on the lower part of the screen and is awaiting your input. 
-3) Copy and paste the below, updating the placeholder with your Subscription ID, and hit Enter.
+3) Copy and paste the below, updating the placeholder with your Subscription ID, and hit Enter.  
 `az ad sp create-for-rbac --name "github-actions-sp" --role Contributor --scopes /subscriptions/{your Subscription ID} --sdk-auth`
 4) After this has been executed, you will have a JSON object returned in the terminal. Copy this entire object.
 5) In your cloned GitHub repository, click Settings > Secrets and Variables > Actions > edit 'AZURE_CREDENTIALS'.
