@@ -25,5 +25,6 @@
 11) Use the "Create transcription" action as below. The displayName should be the Name value from the "Create blob (V2)" action. The "contentsUrls Item - 1" should be the 'Web Url' content from the "Create SAS URI by path (V2)" action.  
 ![image](https://github.com/user-attachments/assets/7bde39a3-f2ea-490b-879e-4a1c1c178ca4)
 
-
+12) Add a Do Until action as below. Add a Delay action into the Do Until action and set this to 60 seconds. Add a "Get transcriptions" action and set this to the expression of `substring(outputs('Create_transcription')?['body/self'], add(lastIndexOf(outputs('Create_transcription')?['body/self'], '/'), 1))`
+![image](https://github.com/user-attachments/assets/5e19a4d2-9604-4626-9776-50a8e35b303d)
 
