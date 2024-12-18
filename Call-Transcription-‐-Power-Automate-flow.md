@@ -28,3 +28,5 @@
 12) Add a Do Until action as below. The Do Until condition should be edited in Advanced mode and the following expression used: `@or(equals(outputs('Get_transcriptions')?['body/status'], 'Succeeded'), equals(outputs('Get_transcriptions')?['body/status'], 'Failed'))`  Add a Delay action into the Do Until action and set this to 60 seconds. Add a "Get transcriptions" action and set this to the expression of `substring(outputs('Create_transcription')?['body/self'], add(lastIndexOf(outputs('Create_transcription')?['body/self'], '/'), 1))`
 ![image](https://github.com/user-attachments/assets/5e19a4d2-9604-4626-9776-50a8e35b303d)
 
+13) Outside of the Do Until action, but still within the 'Yes' branch, add a "Get transcription list files" action and set the Id to the expression of `substring(outputs('Create_transcription')?['body/self'], add(lastIndexOf(outputs('Create_transcription')?['body/self'], '/'), 1))` as below  
+![image](https://github.com/user-attachments/assets/39ca12f5-a37e-428b-8498-dbc3d1ff3d1d)
