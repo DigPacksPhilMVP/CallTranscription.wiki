@@ -4,5 +4,8 @@
 2) Select the SharePoint site, Library and Folder where audio files will be uploaded.
 3) Use the SharePoint "Get file content using path" action as below, using the dynamic content of 'Full Path' from the trigger action.  
 ![image](https://github.com/user-attachments/assets/fc72f99e-55fe-4f82-8a11-c086572f3015)
-4) Use the "List blobs (V2)" action as below
+4) Use the "List blobs (V2)" action as below. When you are asked to create the connection, use the API Key and Storage Account name which you have copied previously to establish the connection. Ensure that the correct folder is selected.  
 ![image](https://github.com/user-attachments/assets/5396c1b7-9bd5-4c95-b4a6-a82524770489)
+5) Use the "Create blob (V2)" action as below. The Blob name should be the 'File name with extension' from the trigger, and Blob content should be 'File content' from the SharePoint "Get file content using path" action.  
+![image](https://github.com/user-attachments/assets/29f38ce5-27f4-436f-9db4-cdf95bf8749d)
+
