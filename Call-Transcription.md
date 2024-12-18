@@ -96,4 +96,37 @@ When you have made the changes to the parameters.json files, you are ready to co
 To validate the deployment, navigate to the Resource Group in Azure Portal. You should see the three resources.
 
 
+***
 
+
+### Providing access to the resources
+
+In order for the resources to communicate with the Blob Storage account using their Managed Identities, and for the initial set up of the containers in the storage account, follow the below steps:
+
+#### Give yourself access to initially set up the Storage Account
+
+1) Navigate to the Blob Storage account.
+2) Click the 'Access Control (IAM)' blade, and select 'Add' > 'Add role assignment' from the toolbar. 
+3) Select the 'Storage Blob Data _Owner_' role and click 'Members'.
+4) Ensure that "User, group, or service principal" is selected, and click '+ Select members'.
+5) Search for and select yourself.
+6) Click 'Review + Assign' to complete this process.
+
+You now have the Storage Blob Data Owner role.
+
+#### Give the Managed Identities access to the Blob Storage Account
+
+1) Navigate to the Blob Storage account.
+2) Click the 'Access Control (IAM)' blade, and select 'Add' > 'Add role assignment' from the toolbar. 
+3) Select the 'Storage Blob Data _Contributor_' role and click 'Members'.
+4) Ensure that "Managed identity" is selected, and click '+ Select members'.
+5) Ensure the correct subscription is selected, and then select the Language service in the 'Managed Identity' dropdown.
+6) Select the Managed Identity object, and click 'Select'.
+7) Repeat step 5 and 6 again for the 'Speech service' Managed Identity.
+8) Click 'Review + Assign' to complete this process.
+
+The Managed Identities of the Speech and Language services now have the Storage Blob Data Contributor role. 
+
+
+
+***
