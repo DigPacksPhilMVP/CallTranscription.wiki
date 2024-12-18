@@ -1,4 +1,4 @@
-{
+`{
     "type": "object",
     "properties": {
         "source": {
@@ -136,4 +136,4 @@
             }
         }
     }
-}
+}`
